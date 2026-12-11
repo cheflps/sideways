@@ -368,22 +368,24 @@ final class GameScene: SKScene, SKPhysicsContactDelegate {
         updateCamera(dt: dt)
     }
 
-    /// Casts two short rays down from the paws to see if the dog is standing on something.
+    /// Checks a thin strip just under the paws for ground or a ledge.
+    /// (A box query is more reliable than SpriteKit ray casts, which can miss
+    /// a surface the dog is resting exactly on.)
     private func isGroundBelowDog() -> Bool {
         let footY = dog.position.y - Dog.footOffset
-        for dx in [-Dog.bodySize.width / 2 + 4, Dog.bodySize.width / 2 - 4] {
-            let start = CGPoint(x: dog.position.x + dx, y: footY + 2)
-            let end = CGPoint(x: dog.position.x + dx, y: footY - 6)
-            var hit = false
-            physicsWorld.enumerateBodies(alongRayStart: start, end: end) { body, _, _, stop in
-                if body.categoryBitMask & PhysicsCategory.ground != 0 {
-                    hit = true
-                    stop.pointee = true
-                }
+        let inset: CGFloat = 6   // stay clear of walls beside the dog
+        let probe = CGRect(x: dog.position.x - Dog.bodySize.width / 2 + inset,
+                           y: footY - 6,
+                           width: Dog.bodySize.width - inset * 2,
+                           height: 8)
+        var hit = false
+        physicsWorld.enumerateBodies(in: probe) { body, stop in
+            if body.categoryBitMask & PhysicsCategory.ground != 0 {
+                hit = true
+                stop.pointee = true
             }
-            if hit { return true }
         }
-        return false
+        return hit
     }
 
     private func handle(_ events: DogEvents, dt: TimeInterval) {

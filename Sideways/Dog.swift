@@ -179,7 +179,7 @@ final class Dog: SKNode {
         var v = body.velocity
 
         let wasGrounded = isGrounded
-        isGrounded = groundBelow && v.dy <= 5
+        isGrounded = groundBelow && v.dy <= 60
         if isGrounded {
             coyoteTimer = Self.coyoteTime
             if !wasGrounded {
