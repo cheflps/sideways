@@ -16,10 +16,9 @@ final class GameViewController: UIViewController {
         super.viewDidLoad()
         skView.isMultipleTouchEnabled = true
         skView.ignoresSiblingOrder = true
-        #if DEBUG
-        skView.showsFPS = true
-        skView.showsNodeCount = true
-        #endif
+        // Set these to true to see frame rate and node count while tuning.
+        skView.showsFPS = false
+        skView.showsNodeCount = false
     }
 
     override func viewDidLayoutSubviews() {
