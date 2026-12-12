@@ -29,7 +29,7 @@ final class Dog: SKNode {
     static let airAccel: CGFloat = 1900
     static let gravity: CGFloat = 2600
     static let fallGravityMultiplier: CGFloat = 1.6
-    static let jumpVelocity: CGFloat = 920
+    static let jumpVelocity: CGFloat = 1000
     static let jumpCutMultiplier: CGFloat = 0.45
     static let maxFallSpeed: CGFloat = 1400
     /// Grace period to still jump just after running off a ledge.
